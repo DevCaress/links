@@ -11,6 +11,11 @@ import MainLayout from "~/layouts/MainLayout.vue";
 const { data: videos } = await useFetch("/api/youtube");
 
 const btns = ref([
+  {
+    text: "✨ AI Wrapped 2026 ✨",
+    link: "https://ai-wrapped.caress.dev",
+    featured: true,
+  },
   { 
     text: "Monitor RD280U de BenQ",
     link: "https://www.benq.com/es-mx/monitor/programming/rd280u.html",
@@ -70,7 +75,7 @@ const icons = [
     </section>
 
     <section class="links-container">
-      <LinkBtn v-for="(item, index) in btns" :key="index" :text="item.text" :link="item.link" />
+      <LinkBtn v-for="(item, index) in btns" :key="index" :text="item.text" :link="item.link" :featured="item.featured" />
     </section>
   </MainLayout>
 </template>
